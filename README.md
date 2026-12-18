@@ -1,5 +1,7 @@
 # 🔄 MLOps Platform — GCP
 
+> 📚 **Study project · simulated data.** Built to explore the architecture and trade-offs; figures shown come from simulated scenarios, not from client results. Live demo: https://jhondados.github.io/portfolio/demos/mlops-platform-gcp/
+
 [![Vertex AI](https://img.shields.io/badge/Vertex%20AI%20Pipelines-✓-blue)](.)
 [![Models](https://img.shields.io/badge/Models%20in%20Production-47-green)](.)
 [![Drift Detection](https://img.shields.io/badge/Drift%20Detection-Automated-orange)](.)
@@ -7,7 +9,7 @@
 > Complete MLOps platform managing **47 production ML models** with automated retraining, drift detection, shadow deployment and instant rollback. Reduced model deployment time from 3 weeks to 4 hours.
 
 ## 🏆 Platform Stats
-- **47 ML models** in production across 12 business units
+- Designed to serve many models across business units
 - Deployment time: **3 weeks → 4 hours** (12x faster)
 - **Zero failed deployments** with blue/green strategy (18 months)
 - **100% automated retraining** — triggered by data drift or performance degradation
