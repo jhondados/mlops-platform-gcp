@@ -1,33 +1,29 @@
-# 🔄 MLOps Platform — GCP
+# Vertex AI Training Component
 
-> 📚 **Study project · simulated data.** Built to explore the architecture and trade-offs; figures shown come from simulated scenarios, not from client results. Live demo: https://jhondados.github.io/portfolio/demos/mlops-platform-gcp/
+One Kubeflow Pipelines component for Vertex AI. It reads a table from BigQuery, trains a classifier and stops if the quality is too low.
 
-[![Vertex AI](https://img.shields.io/badge/Vertex%20AI%20Pipelines-✓-blue)](.)
-[![Models](https://img.shields.io/badge/Models%20in%20Production-47-green)](.)
-[![Drift Detection](https://img.shields.io/badge/Drift%20Detection-Automated-orange)](.)
+> **Status:** study project. It does not come from client work, and it has no production results.
 
-> Complete MLOps platform managing **47 production ML models** with automated retraining, drift detection, shadow deployment and instant rollback. Reduced model deployment time from 3 weeks to 4 hours.
+**[MLOps platform](https://jhondados.github.io/portfolio/demos/mlops-platform-gcp/)**
 
-## 🏆 Platform Stats
-- Designed to serve many models across business units
-- Deployment time: **3 weeks → 4 hours** (12x faster)
-- **Zero failed deployments** with blue/green strategy (18 months)
-- **100% automated retraining** — triggered by data drift or performance degradation
+The demo runs in the browser. It is a separate implementation in the portfolio repository, with its own method and limits.
 
-## 🏗️ Platform Components
+## What is in the repository
 
-```
-CODE PUSH ──▶ CI/CD ──▶ TRAIN ──▶ EVALUATE ──▶ REGISTER ──▶ DEPLOY
-               │           │           │              │           │
-               ▼           ▼           ▼              ▼           ▼
-           Unit Tests   Vertex AI   Champion/     Model       Blue/Green
-           Data Tests   Pipelines   Challenger    Registry    + Canary
-                                    Testing       + Tags      + Rollback
-```
+- `platform/pipeline.py`: a training step with cross-validation. It continues only if the average AUC is above 0.85.
 
-## ✨ Features
-- **Automated retraining**: Triggered by drift score > 0.15 or F1 drop > 3%
-- **Shadow mode**: New models serve shadow traffic before promotion
-- **A/B testing**: Statistical significance testing before full rollout
-- **Explainability**: SHAP values logged for every prediction batch
-- **Lineage**: Full data → model → prediction lineage in Vertex AI
+## Known limits
+
+- It is one component, not a complete pipeline or platform.
+- There is no model registry, deployment, drift detection or automatic retraining.
+- It was never used with models in production.
+- The folder is named `platform`, like a module of the Python standard library. Rename it before importing the code.
+- There are no automated tests.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+Jhon Martinez · [LinkedIn](https://www.linkedin.com/in/jhon-e-martinez/) · [Portfolio](https://jhondados.github.io/portfolio/)
